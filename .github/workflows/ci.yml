@@ -15,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -35,10 +35,17 @@ jobs:
         run: |
           pytest tests/ --cov=src --cov-report=xml
 
-      # Загрузка отчёта покрытия в Codecov; без токена аплоад иногда падает,
-      # поэтому падение шага не проваливает job (fail_ci_if_error: false)
+      # Отчёт покрытия сохраняется в артефактах прогона: его можно скачать со страницы прогона
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report-python-${{ matrix.python-version }}
+          path: coverage.xml
+
+      # Выгрузка в Codecov работает только с токеном репозитория (secret CODECOV_TOKEN).
+      # Без токена сервис отвечает ошибкой, поэтому шаг не проваливает job (fail_ci_if_error: false).
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
           file: ./coverage.xml
           fail_ci_if_error: false
@@ -49,10 +56,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: "3.10"
 
@@ -70,10 +77,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: "3.10"
 
@@ -86,7 +93,7 @@ jobs:
           bandit -r src/ -f html -o security-report.html || true
 
       - name: Upload security report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report
           path: security-report.html
