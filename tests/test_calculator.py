@@ -4,7 +4,7 @@ import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from src.calculator import Calculator
+from src.calculator import Calculator  # noqa: E402
 
 
 class TestCalculator:
